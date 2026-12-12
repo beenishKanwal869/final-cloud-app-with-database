@@ -1,0 +1,22 @@
+{# Paste inside course_details_bootstrap.html, where the exam should appear #}
+{% if user.is_authenticated %}
+<form action="{% url 'onlinecourse:submit' course.id %}" method="post">
+  {% csrf_token %}
+  {% for question in course.question_set.all %}
+    <div class="card mt-3">
+      <div class="card-header"><b>{{ question.question_text }}</b></div>
+      <div class="card-body">
+        {% for choice in question.choice_set.all %}
+          <div class="form-check">
+            <input type="checkbox" class="form-check-input"
+                   name="choice_{{ choice.id }}" id="choice_{{ choice.id }}"
+                   value="{{ choice.id }}">
+            <label class="form-check-label" for="choice_{{ choice.id }}">{{ choice.choice_text }}</label>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  {% endfor %}
+  <button type="submit" class="btn btn-primary mt-3">Submit</button>
+</form>
+{% endif %}
